@@ -1,0 +1,28 @@
+[A] trước khi đổi: LLMCostBurnRateHigh=firing
+[A] 17:47:27 áp dụng: MOCK_ERROR_RATE=0.2 docker compose -p k5-day14-observability up -d --scale agent=2 agent
+[A] 17:47:55 +28s AgentHighErrorRate pending
+[A] 17:48:57 +90s AgentHighErrorRate FIRING  | all: AgentHighErrorRate=firing LLMCostBurnRateHigh=firing
+[B] trước khi đổi: AgentHighErrorRate=firing LLMCostBurnRateHigh=firing
+[B] 17:49:02 áp dụng: MOCK_ERROR_RATE=0.2 MOCK_SLOW_RATE=0.3 docker compose -p k5-day14-observability up -d --scale agent=2 agent
+[B] 17:49:30 +28s AgentHighLatencyP95 pending
+[B] 17:51:35 +153s AgentHighLatencyP95 FIRING  | all: AgentHighErrorRate=firing AgentHighLatencyP95=firing
+[C] trước khi đổi: AgentHighErrorRate=firing AgentHighLatencyP95=firing
+[C] 17:51:50 áp dụng: LLM_MODEL=mock-llm-large docker compose -p k5-day14-observability up -d --scale agent=2 agent
+[C] 17:52:18 +28s LLMCostBurnRateHigh pending
+[C] 17:54:18 +147s LLMCostBurnRateHigh FIRING  | all: LLMCostBurnRateHigh=firing
+cost USD/h (1m rate): 36.05686380598225
+[D] trước khi đổi: LLMCostBurnRateHigh=firing
+[D] 17:54:47 áp dụng: docker pause k5-day14-observability-agent-1
+k5-day14-observability-agent-1
+[D] 17:55:03 +16s AgentInstanceDown pending
+[D] 17:55:34 +47s AgentInstanceDown FIRING  | all: AgentInstanceDown=firing LLMCostBurnRateHigh=firing
+instances up: 1
+POST     /ask                                                                            9504 1575(16.57%) |    353       0    2024    200 |   17.00        0.20
+nginx 504 count trong lúc pause: 27 (agent error rate cùng lúc: 0.28%)
+[E] trước khi đổi: LLMCostBurnRateHigh=firing
+[E] 17:55:50 áp dụng: AGENT_VERSION=v1 docker compose -p k5-day14-observability up -d --scale agent=2 agent
+[E] +185s timeout, AgentVersionNoSuchAlert chưa firing | all: LLMCostBurnRateHigh=firing
+agent_info: [({'__name__': 'agent_info', 'instance': '172.21.0.7:8000', 'job': 'agent', 'model': 'mock-llm-small', 'version': 'v1'}, 1.0), ({'__name__': 'agent_info', 'instance': '172.21.0.8:8000', 'job': 'agent', 'model': 'mock-llm-small', 'version': 'v1'}, 1.0)]
+tokens/s: [({'type': 'input'}, 689.641), ({'type': 'output'}, 377.324)]
+error rate: [({}, 0.006)]
+p95: [({}, 0.199)]
